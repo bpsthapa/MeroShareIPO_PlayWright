@@ -74,23 +74,23 @@ exports.myAsba = class MyAsba {
     console.log("The number of listed share is: " + count)
 
     for (let i = 0; i < count; ++i) {
-      //const shareType="\n                  Ordinary Shares\n                ";
-      const availableShareType = await listedShare.nth(i).locator("span[tooltip='Share Group']").textContent();
+      const row = listedShare.nth(i);
+      const availableShareType = await row.locator("span[tooltip='Share Group']").textContent();
       console.log(availableShareType)
-      if (availableShareType.includes('Ordinary Shares'))
-      //if(availableShareType==shareType)
-      {
-        console.log("inside if and value of i is " + i)
-        const a = i + 1
-        //await this.page.click("(//i[contains(text(),'Apply')])["+a+"]")
-        try {
-          await this.page.click("(//i[contains(text(),'Apply')])[" + a + "]");
-        }
-        catch (error) {
-          console.warn(`Apply Button not found inside Ordainary Share:`, error);
-          continue; // continue to next iteration
-        }
+      if (!availableShareType || !availableShareType.includes('Ordinary Shares')) continue;
+
+      // Look for the Apply button inside this row only (already-applied rows have none)
+      const applyButton = row.locator("xpath=.//i[contains(text(),'Apply')]");
+      if (await applyButton.count() === 0) {
+        console.log("Ordinary Share at row " + i + " is already applied, checking next");
+        continue;
       }
+
+      console.log("Clicking Apply for Ordinary Share at row " + i);
+      await applyButton.first().click();
+      return;
     }
+
+    throw new Error('No Ordinary Share with an Apply button was found (all may already be applied).');
   }
 };
