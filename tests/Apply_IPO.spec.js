@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { myAsba } from '../Pages/MyAsba';
-import data from '../testData/Info.json';
+import data from '../testData/data.js';
 
 const ordinaryShare="//span[contains(text(),'Ordinary Shares')]";
 
@@ -10,7 +10,7 @@ test.describe('Login and Dashboard Flow - Series', () => {
         const asba = new myAsba(page);
         await page.goto(data.Url);
         await asba.Login(data.UserName1,data.Password1);
-        console.log(data.UserName1+' Login Successfuly');
+        console.log('Account 1 login successful');
         await asba.NavigateToMyAsba();
         console.log('Navigated to MyAsba page');
 
@@ -36,7 +36,7 @@ test.describe('Login and Dashboard Flow - Series', () => {
         const asba = new myAsba(page);
         await page.goto(data.Url);
         await asba.Login(data.UserName2,data.Password2);
-        console.log(data.UserName2+' Login Successfuly');
+        console.log('Account 2 login successful');
         await asba.NavigateToMyAsba();
         console.log('Navigated to MyAsba page');
         await page.waitForTimeout(4000);
@@ -60,7 +60,7 @@ test.describe('Login and Dashboard Flow - Series', () => {
         const asba = new myAsba(page);
         await page.goto(data.Url);
         await asba.Login(data.UserName3,data.Password3);
-        console.log(data.UserName3+' Login Successfuly');
+        console.log('Account 3 login successful');
         await asba.NavigateToMyAsba();
         console.log('Navigated to MyAsba page');
         await page.waitForTimeout(4000);

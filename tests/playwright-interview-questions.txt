@@ -1,0 +1,79 @@
+Playwright Interview Questions and Short Answers
+
+1. Explain the structure of a Playwright Page Object Model.
+Answer: A Page Object Model is a class that groups page locators and actions to improve test readability and reuse.
+
+2. What is the purpose of constructor(page) in this class?
+Answer: It stores the Playwright page object for use in the class methods.
+
+3. What does locator() do in Playwright?
+Answer: It creates a locator that finds and represents page elements.
+
+4. What is the difference between textContent() and allTextContents()?
+Answer: textContent() returns text from one element, while allTextContents() returns text from all matching elements.
+
+5. How does count() work with a Playwright locator?
+Answer: It returns the number of elements matched by the locator.
+
+6. What does locator.nth(i) select?
+Answer: It selects the element at the zero-based position i.
+
+7. What is the purpose of includes('Ordinary Shares') here?
+Answer: It checks whether the extracted text contains "Ordinary Shares".
+
+8. Why might a Playwright locator return a string containing extra whitespace?
+Answer: The element text may contain line breaks or whitespace in the HTML. Use trim() before comparison.
+
+9. What is page.click() used for, and when might locator.click() be preferable?
+Answer: page.click() clicks an element using a selector string. locator.click() is preferable because it supports Playwright waiting and automatic retries.
+
+10. How does the for loop identify and click available ordinary shares?
+Answer: It iterates through share elements, checks whether each type is "Ordinary Shares", and clicks the matching Apply button.
+
+11. Explain this line:
+"(//i[contains(text(),'Apply')])[" + a + "]"
+Answer: It creates an XPath selector for the Apply button at the dynamic position a.
+
+12. How does try/catch handle an absent Apply button?
+Answer: If clicking fails, catch logs a warning and allows the loop to continue.
+
+13. Why might continue be useful inside this loop?
+Answer: It skips the remaining code in the current iteration and moves to the next share item.
+
+14. What could cause textContent() to return null?
+Answer: The element or its text may not exist, or the page may not have rendered it yet.
+
+15. How would you safely convert an extracted string into an integer?
+Answer: Check for null, trim and clean the text, then use parseInt(text, 10).
+
+16. What does parseInt(text, 10) do?
+Answer: It converts the text into a base-10 integer.
+
+17. What is wrong with this code?
+if (perUser<) {
+Answer: The condition is incomplete. It needs a second value and operator, such as perUser < threshold.
+
+18. How would you calculate minimum issued shares for 10, 20, 30, or 40 units?
+Answer: Multiply 2,000,000 shares by the selected number of units.
+
+19. How can you replace the XPath-based selector with a more maintainable Playwright locator?
+Answer: Use role, text, or CSS locators, such as page.getByRole('button', { name: 'Apply' }).
+
+20. How would you add Playwright assertions to verify that the Apply button is available?
+Answer: Use await expect(button).toBeVisible().
+
+21. How would you make this test wait for dynamic content?
+Answer: Playwright locators wait automatically. You can also use waitFor() for a specific element or state.
+
+22. How would you prevent an incorrect iteration when a locator does not exist?
+Answer: Check the locator count and element visibility before interacting with it.
+
+23. How would you structure this code using Playwright test fixtures?
+Answer: Pass the page fixture directly:
+test('test name', async ({ page }) => { ... })
+
+24. What improvements would you make to handle repeated selectors and exceptions?
+Answer: Extract common locators, use robust selectors, rely on Playwright assertions, and avoid catch blocks for expected UI failures.
+
+25. How would you write a Playwright test for this full IPO application flow?
+Answer: Navigate to the IPO page, verify available shares, select ordinary shares, enter units, submit the application, and assert the confirmation.

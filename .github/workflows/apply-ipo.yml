@@ -1,0 +1,50 @@
+name: Apply IPO
+
+on:
+  schedule:
+    # Monday and Friday at 06:00 Nepal time (UTC+5:45) = 00:15 UTC
+    - cron: '15 0 * * 1,5'
+  # Lets you start it manually from the Actions tab
+  workflow_dispatch:
+
+# Never run two at once (a scheduled and a manual run overlapping)
+concurrency:
+  group: apply-ipo
+  cancel-in-progress: false
+
+jobs:
+  apply-ipo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      URL: https://meroshare.cdsc.com.np
+      PIN: ${{ secrets.PIN }}
+      USERNAME1: ${{ secrets.USERNAME1 }}
+      PASSWORD1: ${{ secrets.PASSWORD1 }}
+      CASBA1: ${{ secrets.CASBA1 }}
+      BANK1: ${{ secrets.BANK1 }}
+      USERNAME2: ${{ secrets.USERNAME2 }}
+      PASSWORD2: ${{ secrets.PASSWORD2 }}
+      CASBA2: ${{ secrets.CASBA2 }}
+      BANK2: ${{ secrets.BANK2 }}
+      USERNAME3: ${{ secrets.USERNAME3 }}
+      PASSWORD3: ${{ secrets.PASSWORD3 }}
+      CASBA3: ${{ secrets.CASBA3 }}
+      BANK3: ${{ secrets.BANK3 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run IPO tests
+        run: npx playwright test tests/Apply_IPO.spec.js
